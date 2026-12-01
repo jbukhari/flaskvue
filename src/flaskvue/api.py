@@ -2,9 +2,11 @@
 # Blueprint.
 
 import json
-from flask import abort, request, jsonify, Response, Blueprint
-from flask_restx import Api, Namespace, Resource, fields
-from app import models
+
+from flask import Blueprint, Response, abort, jsonify, request
+from flask_restx import Api, Resource
+
+from flaskvue import models
 
 API = Api(Blueprint('api', __name__), version='1.0', doc='/')
 NS = API.namespace('v1')

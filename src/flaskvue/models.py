@@ -1,9 +1,9 @@
 # Models are defined as Pydantic models but can be converted to Flask-RESTX
 # model objects using the provided methods.
 
-from pydantic import BaseModel
-from flask_restx import Api, fields
+from flask_restx import fields
 from flask_restx.model import Model, SchemaModel
+from pydantic import BaseModel
 
 ### Base
 
@@ -19,14 +19,14 @@ class Base(BaseModel):
     @classmethod
     def schema_model(cls) -> SchemaModel:
         """Returns the model as a Flask-RESTX SchemaModel"""
-        from app.api import API
+        from flaskvue.api import API
         
         return API.schema_model('Record', cls.jsonschema())
     
     @classmethod
     def model(cls) -> Model:
         """Returns the model as a Flask-RESTX model"""
-        from app.api import API
+        from flaskvue.api import API
 
         type_map = {
             # Map of JSON Schema data types to Flask-RESTX types
