@@ -20,8 +20,8 @@ from pymongo.database import Database
 from pymongo.results import DeleteResult, InsertOneResult, UpdateResult
 from werkzeug import security
 
-from app import models
-from app.config import Config
+from flaskvue import models
+from flaskvue.config import Config
 
 DBVAR = 'DATABASE_CONNECTION_STRING'
 

@@ -3,13 +3,13 @@ from datetime import datetime
 
 import pytest
 
-from app.config import Config
+from flaskvue.config import Config
 
 
 def test_DB(db):
     from mongomock import MongoClient
 
-    from app.db import DB
+    from flaskvue.db import DB
 
     assert isinstance(db, DB)
     assert isinstance(db.client, MongoClient)
@@ -18,8 +18,8 @@ def test_Document(db):
     from pydantic import ValidationError
     from pymongo.results import InsertOneResult, UpdateResult
 
-    from app.db import Document
-    from app.models import Base
+    from flaskvue.db import Document
+    from flaskvue.models import Base
 
     with pytest.raises(TypeError, match="Can't instantiate abstract class"):
         Document()
@@ -67,7 +67,7 @@ def test_User(client, db):
     from pymongo.results import UpdateResult
     from werkzeug.security import check_password_hash
 
-    from app.db import Document, User
+    from flaskvue.db import Document, User
     
     User.collection = db.client.get_database(Config.DATABASE_NAME).get_collection('users')
 

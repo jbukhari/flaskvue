@@ -8,9 +8,9 @@ from flask.testing import FlaskClient, FlaskCliRunner
 from flask_login import FlaskLoginClient
 from mongomock import MongoClient
 
-from app.app import APP
-from app.config import Config
-from app.db import DB, User
+from flaskvue.app import APP
+from flaskvue.config import Config
+from flaskvue.db import DB, User
 
 
 @pytest.fixture()

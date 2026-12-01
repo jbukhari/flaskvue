@@ -5,7 +5,7 @@ import os
 import requests
 from flask import Blueprint
 
-from app.config import Config
+from flaskvue.config import Config
 
 commands = Blueprint('cmd', __name__)
 

@@ -24,6 +24,12 @@ dependencies = [
 [project.scripts]
 flaskvue = "flaskvue:main"
 
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
 #[build-system]
 #requires = ["uv_build>=0.13.10,<0.14.0"]
 #build-backend = "uv_build"

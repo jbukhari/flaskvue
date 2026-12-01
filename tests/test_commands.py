@@ -2,7 +2,7 @@
 
 import responses
 
-from app.config import Config
+from flaskvue.config import Config
 
 
 @responses.activate

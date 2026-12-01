@@ -23,10 +23,10 @@ from flask_login import (
    logout_user,
 )
 
-from app.api import API
-from app.commands import commands
-from app.config import Config
-from app.db import User
+from flaskvue.api import API
+from flaskvue.commands import commands
+from flaskvue.config import Config
+from flaskvue.db import User
 
 ### Setup
 Config.app = APP = Flask(__name__)
