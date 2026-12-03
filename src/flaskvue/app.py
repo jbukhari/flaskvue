@@ -46,11 +46,9 @@ def load_user(user_id):
    return User.from_query({'userId': user_id})
 
 @APP.context_processor
-def _context():
-    # Fields in the returned dict are available to all Jinja templates. This
-    # allows internal JavaScript source location to be set in Config.
-    # https://flask.palletsprojects.com/en/stable/templating/#context-processors
-    
+def _supply_js_source():
+    # Provides JS source location to base.html
+
     def relative_path(path):
         # Return path relative to the file with the importmap
         return str(Path(path).relative_to(Path('../templates/base.html').resolve(), walk_up=True)).replace('../app', '') # relative_to requires walkup but js import doesn't support walkup

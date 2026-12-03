@@ -9,11 +9,12 @@ Stack:
 
 Built in features:
 * API with schema validation ([Flask-RESTX](https://flask-restx.readthedocs.io/en/latest/) and [Pydantic](https://pydantic.dev/docs/))
-* custom database object-document mapper
+* custom database [object-document mapper](https://www.mongodb.com/docs/drivers/odm/) 
 * user authentication system ([Flask-Login](https://flask-login.readthedocs.io/en/latest/) and MongoDB)
 * back end tests ([Pytest](https://docs.pytest.org/en/stable/))
 * front end state management ([Pinia](https://pinia.vuejs.org/introduction.html))
-* switchable JavasScript module code source (remote vs local)
+* switchable JavasScript module code source location (remote vs local)
+* CI/CD tools ([Github workflow](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) and [Dockerfile](https://docs.docker.com/build/concepts/dockerfile/))
 
 ### Architecture
 The Flask app serves the Vue app via a standard [Jinja2](https://pypi.org/project/Jinja2/) HTML template, where the Vue app is embedded in the `<script>` element. The Vue app is deployed directly to the front end [without a build step](https://vuejs.org/guide/extras/ways-of-using-vue.html#standalone-script).

@@ -60,10 +60,13 @@ class Document(metaclass=ABCMeta):
 
     @property
     @abstractmethod
-    def collection(self) -> Collection: pass
+    def collection(self) -> Collection:
+        """Collection that stores documents of this class"""
 
     @property
     def audit_collection(self) -> Collection:
+        """Collection that stores all changes to documents of this class"""
+
         if col := getattr(self, '_audit_collection', None):
             return col
 
@@ -73,9 +76,11 @@ class Document(metaclass=ABCMeta):
 
     @property
     @abstractmethod
-    def model(self) -> type[BaseModel]: pass
+    def model(self) -> type[BaseModel]:
+        """Pydantic model for documents of this class"""
 
     data: Iterable
+    """Object representing the data stored in the database"""
 
     def __post_init__(self):
         assert isinstance(self.collection, (Collection, MockCollection))
@@ -84,10 +89,15 @@ class Document(metaclass=ABCMeta):
     @classmethod
     @validate_call
     def from_query(cls, query: dict) -> Self | None:
+        """Instantiates a document object with the data from the first document
+        in the document's collection that matches the provided query"""
+
         if data := cls.collection.find_one(query):
             return cls(data)
 
     def commit(self) -> list[InsertOneResult | UpdateResult, UpdateResult]:
+        """Saves the data in attribute "data" to the database"""
+        
         if not hasattr(self, 'data') or self.data is None:
             raise Exception('Attribute "data" not set')
 
@@ -114,6 +124,9 @@ class Document(metaclass=ABCMeta):
         return results
 
     def delete(self) -> list[UpdateResult, DeleteResult]:
+        """Deletes the document represented by the object from the document's
+        collection, while saving the changes to the document's audit collection"""
+
         if self.data.get('_id') is None:
             raise Exception('Document can\'t be deleted without field "_id" of attribute "data" being set')
         
