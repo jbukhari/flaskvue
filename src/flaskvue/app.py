@@ -66,7 +66,7 @@ def index():
 
 @APP.route('/app')
 def main_app():
-    return render_template('app.html', user='user')
+    return render_template('app.html', user=current_user.get_id() or 'anon')
 
 @APP.route('/login', methods=['GET', 'POST'])
 def login():
