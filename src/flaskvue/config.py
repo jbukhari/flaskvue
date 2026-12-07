@@ -6,7 +6,6 @@ import os
 import pathlib
 import sys
 
-
 class Config:
     APP = None # set when the app starts
     SECRET_KEY = None # set by environment variable
