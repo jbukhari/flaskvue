@@ -34,6 +34,5 @@ class Records(Resource):
 @NS.route('/record/<string:record_id>')
 class Record(Resource):
     @NS.doc(description='Get record')
-    def get(self):
-        data = {'id': 1}
-        return (data)
+    def get(self, record_id):
+        return jsonify({'id': record_id})

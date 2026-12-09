@@ -14,7 +14,8 @@ from flask import (
    request,
    url_for,
 )
-from flask_cors import CORS
+
+#from flask_cors import CORS
 from flask_login import (
    LoginManager,
    current_user,
@@ -30,10 +31,10 @@ from flaskvue.db import User
 
 ### Setup
 Config.app = APP = Flask(__name__)
+#CORS(APP) # Don't use unless needed
 APP.register_blueprint(commands)
 APP.register_blueprint(API.blueprint, url_prefix='/api')
 APP.secret_key = Config.SECRET_KEY
-CORS(APP)
 INTERNAL_JS = getattr(Config, 'INTERNAL_JS', False)
 INTERNAL_JS_DIR = getattr(Config, 'INTERNAL_JS_PATH', None) if INTERNAL_JS else None
 LOGIN_MANAGER = LoginManager()
@@ -50,7 +51,8 @@ def _supply_js_source():
     # Provides JS source location to base.html
 
     def relative_path(path):
-        # Return path relative to the file with the importmap
+        # Path relative to the importmap file 
+        # https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap
         return str(Path(path).relative_to(Path('../templates/base.html').resolve(), walk_up=True)).replace('../app', '') # relative_to requires walkup but js import doesn't support walkup
 
     return {
