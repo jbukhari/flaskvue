@@ -1,8 +1,6 @@
-__pycache__
-*.pyc
-.venv
-.env
-.git*
-.ruff*
+# Ignores all hidden files/directories in the project tree
+
+**/.*
+**/__pycache__
+**/*.py[cod]
 tests
-.vscode
