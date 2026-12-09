@@ -14,6 +14,7 @@ def test_records(client: FlaskClient):
     route = f'{PRE}/records'
     assert client.get(route).status_code == 200
     assert client.post(route, data=json.dumps({'id': 42})).status_code == 201
+    assert client.post(route, data=json.dumps({'id': 'x'})).status_code == 400
 
 def test_record(client: FlaskClient):
     route = f'{PRE}/record'
