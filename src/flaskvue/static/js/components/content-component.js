@@ -11,12 +11,12 @@ export const ContentComponent = {
   },
   created() {},
   template: /* html */ `
-    <div id="content-component  ">
+    <div id="content-component">
       <h3>main component</h3>
       <p>hello {{ mainStore.user }}</p>
       <input type="button" value="add" @click="mainStore.addItem(':D')">
     </div>
   `,
   mounted() {},
-  updated() {}
+  updated() {}, 
 }

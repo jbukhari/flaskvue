@@ -50,15 +50,10 @@ def load_user(user_id):
 def _supply_js_source():
     # Provides JS source location to base.html
 
-    def relative_path(path):
-        # Path relative to the importmap file 
-        # https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap
-        return str(Path(path).relative_to(Path('../templates/base.html').resolve(), walk_up=True)).replace('../app', '') # relative_to requires walkup but js import doesn't support walkup
-
     return {
-        'vue_src': relative_path(f'{INTERNAL_JS_DIR}/{Config.VUE_FN}') if INTERNAL_JS else Config.VUE_SRC,
-        'vue_devtools_src': relative_path(f'{INTERNAL_JS_DIR}/{Config.VUE_DEVTOOLS_FN}') if INTERNAL_JS else Config.VUE_DEVTOOLS_SRC,
-        'pinia_src': relative_path(f'{INTERNAL_JS_DIR}/{Config.PINIA_FN}') if INTERNAL_JS else Config.PINIA_SRC
+        'vue_src': f'{INTERNAL_JS_DIR}/{Config.VUE_FN}' if INTERNAL_JS else Config.VUE_SRC,
+        'vue_devtools_src': f'{INTERNAL_JS_DIR}/{Config.VUE_DEVTOOLS_FN}' if INTERNAL_JS else Config.VUE_DEVTOOLS_SRC,
+        'pinia_src': f'{INTERNAL_JS_DIR}/{Config.PINIA_FN}' if INTERNAL_JS else Config.PINIA_SRC
     }
 
 ### Routes
