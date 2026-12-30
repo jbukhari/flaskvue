@@ -1,56 +1,73 @@
-
-
 /* app */
 #app {
     position: static;
-    background-color: rgb(239, 244, 248);
-    max-width: 1200px;
-    margin: auto auto;
+    background-color: #00b140;
+    /* max-width: 1200px; */
+    width: 99vw;
+    min-height: 100vh;
+    /* margin: auto auto; */
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 /* main-component */
-#main-container {
+#main-component {
     display: grid;
-    grid-template-columns: 12% 88%;
+    grid-template-columns: 10% 80% 10%;
 }
 
 #header-container {
     grid-row: 1;
-    grid-column: 1 / span 2;
-    border: 1px solid;
+    grid-column: 1 / span 3;
+    border: 1px dotted;
     height: 50px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-#sidebar-container {
+#left-sidebar-container {
     grid-row: 2;
     grid-column: 1;
-    border: 1px solid;
-    display: block;
 }
 
 #content-container {
-    display: block;
+    display: flex;
     grid-row: 2;
-    grid-column: 2 / span 1;
-    border: 1px solid;
-    min-height: 625px;
-    padding-left: 10px;
+    grid-column: 2;
+    min-height: 100vh;
+    border-left: 1px dotted;
+    border-right: 1px dotted;
+}
+
+#right-sidebar-container {
+    grid-row: 2;
+    grid-column: 3;
+    display: flex;
 }
 
 /* header-component */
 #header-component {
-    background-color: floralwhite;
+    background-color: rgb(213, 215, 222);
     height: 100%
 }
 
 /* sidebar-component */
-#sidebar-component {
-    background-color: gainsboro;
-    height: 100%
+.sidebar {
+    background-color: rgb(236, 234, 239);
+    display: flex;
+    height: 100vh;
+    position: sticky;
+    top: 50px;
+    z-index: 1;
 }
 
 /* content-component */
 #content-component {
     background-color: whitesmoke;
-    height: 100%
+    flex: 1;
+    padding: 10px;
+}
+
+#content-component p {
+    color: #4ae
 }

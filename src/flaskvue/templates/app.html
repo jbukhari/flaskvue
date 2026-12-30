@@ -8,8 +8,17 @@
 <script type="module">
   import { make_app } from "../static/js/app.js" 
 
-  const params = {user: "{{ user }}"}
+  const params = {user: "{{ user or '' }}"}
   make_app(params).mount("#app")
 </script>
+
+<style>
+#app {
+    position: static;
+    background-color: rgb(239, 244, 248);
+    max-width: 1200px;
+    margin: auto auto;
+}
+</style>
 
 {% endblock %}

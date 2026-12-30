@@ -22,15 +22,18 @@ export const MainComponent = {
         }
     },
     template: /* html */ `
-      <div id="main-container">
-        <div <div id="header-container">
+      <div id="main-component"> 
+        <div id="header-container">
           <HeaderComponent />
         </div>
-        <div id="sidebar-container">
-          <SidebarComponent "/>
+        <div id="left-sidebar-container" class="sidebar">
+          <SidebarComponent title="SIDEBAR L" />
         </div>
         <div id="content-container">
           <ContentComponent />
+        </div>
+        <div id="right-sidebar-container" class="sidebar">
+          <SidebarComponent title="SIDEBAR R" />
         </div>
       </div>
     `,

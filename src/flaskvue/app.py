@@ -63,7 +63,7 @@ def index():
 
 @APP.route('/app')
 def main_app():
-    return render_template('app.html', user=current_user.get_id() or 'anon')
+    return render_template('app.html', user=current_user.get_id())
 
 @APP.route('/login', methods=['GET', 'POST'])
 def login():
@@ -99,7 +99,6 @@ def login():
                 abort(400)
         else:
             return redirect('/')
-        
     else:
         abort(404, 'User not found')
 
